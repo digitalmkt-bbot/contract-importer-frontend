@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contract Importer — Love Andaman</title>
+<style>
+:root {
+  --ocean: #0891b2;
+  --ocean-dark: #0e7490;
+  --ocean-light: #e0f2fe;
+  --teal: #0d9488;
+  --coral: #f97316;
+  --white: #ffffff;
+  --gray-50: #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-400: #94a3b8;
+  --gray-600: #475569;
+  --gray-800: #1e293b;
+  --success: #059669;
+  --error: #dc2626;
+  --radius: 12px;
+  --shadow: 0 4px 24px rgba(8,145,178,0.12);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, #e0f2fe 0%, #f0fdfa 50%, #fef3c7 100%);
+  min-height: 100vh;
+  color: var(--gray-800);
+}
+.header {
+  background: linear-gradient(135deg, var(--ocean-dark) 0%, var(--teal) 100%);
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.2);
+}
+.header-logo { font-size: 32px; }
+.header-text h1 { color: white; font-size: 20px; font-weight: 700; }
+.header-text p { color: rgba(255,255,255,0.75); font-size: 13px; margin-top: 2px; }
+.header-badge {
+  margin-left: auto;
+  background: rgba(255,255,255,0.15);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.header-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: #6ee7b7; }
+.status-dot.offline { background: #fca5a5; }
+
+.main { max-width: 1100px; margin: 32px auto; padding: 0 24px 80px; }
+
+/* API URL Banner */
+.api-banner {
+  background: white;
+  border: 2px solid var(--ocean);
+  border-radius: var(--radius);
+  padding: 14px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.api-banner label { font-size: 13px; font-weight: 700; color: var(--ocean-dark); white-space: nowrap; }
+.api-banner input {
+  flex: 1;
+  min-width: 200px;
+  padding: 8px 12px;
+  border: 2px solid var(--gray-200);
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: monospace;
+  outline: none;
+}
+.api-banner input:focus { border-color: var(--ocean); }
+
+/* Steps */
+.steps {
+  display: flex;
+  background: white;
+  border-radius: var(--radius);
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.step {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  cursor: pointer;
+  border-right: 1px solid var(--gray-200);
+  transition: background 0.15s;
+}
+.step:last-child { border-right: none; }
+.step-num {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--gray-200);
+  color: var(--gray-600);
+  font-size: 13px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.step.active .step-num { background: var(--ocean); color: white; }
+.step.done .step-num { background: var(--success); color: white; }
+.step-label { font-size: 13px; font-weight: 600; color: var(--gray-600); }
+.step.active .step-label { color: var(--ocean-dark); }
+.step.done .step-label { color: var(--success); }
+
+/* Cards */
+.card { background: white; border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px; margin-bottom: 20px; }
+.card-title { font-size: 16px; font-weight: 700; color: var(--gray-800); margin-bottom: 18px; display: flex; align-items: center; gap: 8px; }
+
+/* Dropzone */
+.dropzone {
+  border: 3px dashed var(--gray-200);
+  border-radius: var(--radius);
+  padding: 52px 32px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--gray-50);
+}
+.dropzone:hover, .dropzone.drag-over { border-color: var(--ocean); background: var(--ocean-light); }
+.dropzone input { display: none; }
+.dropzone-icon { font-size: 52px; margin-bottom: 14px; }
+.dropzone-text { font-size: 16px; font-weight: 600; color: var(--gray-800); margin-bottom: 6px; }
+.dropzone-sub { font-size: 13px; color: var(--gray-400); }
+
+.file-badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--ocean-light); border: 2px solid var(--ocean);
+  border-radius: 8px; padding: 10px 16px; margin-top: 12px;
+  font-size: 14px; font-weight: 600; color: var(--ocean-dark);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 20px; border-radius: 8px;
+  font-size: 14px; font-weight: 600; border: none;
+  cursor: pointer; transition: all 0.2s; text-decoration: none;
+}
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary { background: var(--ocean); color: white; }
+.btn-primary:hover:not(:disabled) { background: var(--ocean-dark); transform: translateY(-1px); }
+.btn-success { background: var(--success); color: white; }
+.btn-success:hover:not(:disabled) { background: #047857; transform: translateY(-1px); }
+.btn-outline { background: transparent; color: var(--ocean); border: 2px solid var(--ocean); }
+.btn-outline:hover { background: var(--ocean-light); }
+.btn-sm { padding: 6px 12px; font-size: 12px; }
+
+/* Loading */
+.loading-bar { width: 100%; height: 4px; background: var(--gray-200); border-radius: 2px; overflow: hidden; margin-top: 16px; }
+.loading-bar-inner {
+  height: 100%;
+  background: linear-gradient(90deg, var(--ocean), var(--teal), var(--ocean));
+  background-size: 200%;
+  animation: loading 1.5s linear infinite;
+  border-radius: 2px;
+}
+@keyframes loading { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+/* Table */
+.preview-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 12px; }
+.preview-company { display: flex; align-items: center; gap: 10px; flex: 1; }
+.preview-company input { font-size: 15px; font-weight: 600; border: 2px solid var(--gray-200); border-radius: 8px; padding: 8px 12px; color: var(--ocean-dark); flex: 1; outline: none; }
+.preview-company input:focus { border-color: var(--ocean); }
+.count-badge { background: var(--ocean); color: white; border-radius: 20px; padding: 4px 10px; font-size: 12px; font-weight: 700; }
+.table-wrapper { overflow-x: auto; border-radius: 8px; border: 1px solid var(--gray-200); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+thead tr { background: linear-gradient(135deg, var(--ocean-dark), var(--teal)); }
+thead th { padding: 12px 14px; text-align: left; font-size: 12px; font-weight: 700; color: white; letter-spacing: 0.5px; white-space: nowrap; }
+tbody tr { border-bottom: 1px solid var(--gray-100); }
+tbody tr:hover { background: var(--ocean-light); }
+tbody td { padding: 10px 14px; }
+.editable { background: transparent; border: none; outline: none; width: 100%; font-size: 14px; color: var(--gray-800); padding: 2px 4px; border-radius: 4px; }
+.editable:focus { background: white; box-shadow: 0 0 0 2px var(--ocean); }
+.editable.price { text-align: right; font-weight: 600; color: var(--teal); }
+.delete-row { background: none; border: none; color: var(--gray-400); cursor: pointer; font-size: 16px; padding: 4px 8px; border-radius: 4px; }
+.delete-row:hover { color: var(--error); background: #fee2e2; }
+
+/* Alerts */
+.alert { border-radius: 8px; padding: 12px 16px; font-size: 13px; font-weight: 500; margin-top: 16px; display: flex; align-items: flex-start; gap: 10px; line-height: 1.5; }
+.alert-warning { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+.alert-error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+.alert-success { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+.alert-info { background: var(--ocean-light); color: var(--ocean-dark); border: 1px solid #bae6fd; }
+
+.import-result { text-align: center; padding: 24px; }
+.import-result .big-icon { font-size: 64px; margin-bottom: 12px; }
+.import-result h3 { font-size: 20px; font-weight: 700; color: var(--success); margin-bottom: 8px; }
+.import-result p { color: var(--gray-600); font-size: 14px; }
+
+#toast { position: fixed; bottom: 32px; right: 32px; padding: 14px 20px; border-radius: 10px; font-size: 14px; font-weight: 600; color: white; box-shadow: 0 8px 32px rgba(0,0,0,0.2); transform: translateY(100px); opacity: 0; transition: all 0.3s; z-index: 1000; max-width: 360px; }
+#toast.show { transform: translateY(0); opacity: 1; }
+#toast.toast-success { background: var(--success); }
+#toast.toast-error { background: var(--error); }
+
+.section { display: none; }
+.section.visible { display: block; }
+
+@media (max-width: 640px) {
+  .steps { overflow-x: auto; }
+  .step-label { display: none; }
+  .header-badge { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-logo">🌊</div>
+  <div class="header-text">
+    <h1>Contract Data Importer</h1>
+    <p>ดึงข้อมูล Contract จาก PDF → Google Sheets อัตโนมัติ</p>
+  </div>
+  <div class="header-status" onclick="checkStatus()" title="คลิกเพื่อตรวจสอบการเชื่อมต่อ">
+    <div class="status-dot" id="status-dot"></div>
+    <span id="status-text">ตรวจสอบ...</span>
+  </div>
+  <div class="header-badge">Love Andaman</div>
+</div>
+
+<div class="main">
+
+  <!-- API URL Config -->
+  <div class="api-banner">
+    <label>🔗 Backend URL (Railway):</label>
+    <input type="text" id="api-url" placeholder="https://your-app.railway.app"
+           oninput="saveApiUrl()" onblur="checkStatus()">
+    <button class="btn btn-primary btn-sm" onclick="checkStatus()">🔄 ตรวจสอบ</button>
+  </div>
+
+  <div id="status-alert"></div>
+
+  <!-- STEPS -->
+  <div class="steps">
+    <div class="step active" id="step1-ind" onclick="goToStep(1)">
+      <div class="step-num">1</div>
+      <div class="step-label">อัปโหลด PDF</div>
+    </div>
+    <div class="step" id="step2-ind" onclick="goToStep(2)">
+      <div class="step-num">2</div>
+      <div class="step-label">ตรวจสอบข้อมูล</div>
+    </div>
+    <div class="step" id="step3-ind" onclick="goToStep(3)">
+      <div class="step-num">3</div>
+      <div class="step-label">นำเข้า Google Sheets</div>
+    </div>
+  </div>
+
+  <!-- STEP 1: UPLOAD -->
+  <div id="step1" class="section visible">
+    <div class="card">
+      <div class="card-title">📄 อัปโหลดไฟล์ Contract PDF</div>
+
+      <div class="dropzone" id="dropzone"
+           ondrop="handleDrop(event)" ondragover="handleDragOver(event)"
+           ondragleave="handleDragLeave()" onclick="document.getElementById('pdf-input').click()">
+        <input type="file" id="pdf-input" accept=".pdf" onchange="handleFileSelect(event)">
+        <div class="dropzone-icon">📋</div>
+        <div class="dropzone-text">คลิกหรือลากไฟล์ PDF มาวางที่นี่</div>
+        <div class="dropzone-sub">รองรับ PDF ทุกรูปแบบ · NOAH · Charter Marine · และอื่นๆ</div>
+      </div>
+
+      <div id="file-badge" style="display:none">
+        <div class="file-badge">
+          <span>📋</span>
+          <span id="file-name"></span>
+          <button class="btn btn-sm btn-outline" onclick="clearFile()" style="padding:2px 10px">✕</button>
+        </div>
+      </div>
+
+      <div id="extract-loading" style="display:none">
+        <div class="loading-bar"><div class="loading-bar-inner"></div></div>
+        <p style="text-align:center;margin-top:10px;font-size:13px;color:var(--gray-600)">
+          🤖 AI กำลังวิเคราะห์และดึงข้อมูลจาก PDF...
+        </p>
+      </div>
+      <div id="extract-error"></div>
+    </div>
+
+    <div style="text-align:right">
+      <button class="btn btn-primary" id="extract-btn" onclick="extractData()" disabled>
+        🔍 ดึงข้อมูลจาก PDF →
+      </button>
+    </div>
+  </div>
+
+  <!-- STEP 2: PREVIEW -->
+  <div id="step2" class="section">
+    <div class="card">
+      <div class="preview-header">
+        <div class="preview-company">
+          <span style="font-size:13px;font-weight:600;color:var(--gray-600);white-space:nowrap">🏢 บริษัท:</span>
+          <input type="text" id="company-name" placeholder="ชื่อบริษัทผู้ให้บริการทัวร์">
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span class="count-badge" id="row-count">0 รายการ</span>
+          <button class="btn btn-outline btn-sm" onclick="addRow()">+ เพิ่มรายการ</button>
+          <button class="btn btn-outline btn-sm" onclick="goToStep(1)">← อัปโหลดใหม่</button>
+        </div>
+      </div>
+      <div id="extract-warning"></div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:36px">#</th>
+              <th>ชื่อโปรแกรม / สินค้า</th>
+              <th style="width:130px;text-align:right">ราคา Net (THB)</th>
+              <th style="width:130px;text-align:right">Cost (THB)</th>
+              <th style="width:180px">หมายเหตุ</th>
+              <th style="width:40px"></th>
+            </tr>
+          </thead>
+          <tbody id="preview-tbody"></tbody>
+        </table>
+      </div>
+      <div style="margin-top:12px;font-size:12px;color:var(--gray-400)">
+        💡 คลิกที่ข้อมูลเพื่อแก้ไข — ตรวจสอบให้ครบก่อนนำเข้า
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between">
+      <button class="btn btn-outline" onclick="goToStep(1)">← อัปโหลดใหม่</button>
+      <button class="btn btn-success" onclick="goToStep(3)">✅ ยืนยัน → นำเข้า Sheets</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: IMPORT -->
+  <div id="step3" class="section">
+    <div class="card">
+      <div class="card-title">📊 นำเข้าข้อมูลสู่ Google Sheets</div>
+
+      <div class="alert alert-info" style="margin-bottom:20px">
+        <span style="font-size:20px">📋</span>
+        <div>
+          บริษัท: <strong id="summary-company"></strong><br>
+          จำนวนสินค้า: <strong id="summary-count"></strong> รายการ
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:16px">
+        <label style="display:block;font-size:13px;font-weight:600;color:var(--gray-600);margin-bottom:6px">
+          Spreadsheet ID
+        </label>
+        <input type="text" id="spreadsheet-id"
+               value="1KWqJVYfoaRg3DwslW2zSQmPgScPbE9Z-0v-Ijwtdpms"
+               style="width:100%;padding:10px 14px;border:2px solid var(--gray-200);border-radius:8px;font-size:13px;font-family:monospace;outline:none">
+      </div>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn btn-success" id="import-btn" onclick="importToSheets()">
+          🚀 นำเข้า Google Sheets
+        </button>
+        <a id="open-sheet-link" href="#" target="_blank" class="btn btn-outline">
+          🔗 เปิด Google Sheet
+        </a>
+      </div>
+
+      <div id="import-loading" style="display:none">
+        <div class="loading-bar"><div class="loading-bar-inner"></div></div>
+        <p style="text-align:center;margin-top:10px;font-size:13px;color:var(--gray-600)">กำลังนำเข้าข้อมูล...</p>
+      </div>
+
+      <div id="import-result" style="display:none" class="import-result">
+        <div class="big-icon">🎉</div>
+        <h3>นำเข้าสำเร็จ!</h3>
+        <p id="import-success-msg"></p>
+        <div style="margin-top:20px;display:flex;gap:12px;justify-content:center">
+          <a id="open-sheet-final" href="#" target="_blank" class="btn btn-success">📊 เปิด Google Sheet</a>
+          <button class="btn btn-outline" onclick="startOver()">📄 อัปโหลด PDF ใหม่</button>
+        </div>
+      </div>
+
+      <div id="import-error"></div>
+    </div>
+    <div>
+      <button class="btn btn-outline" onclick="goToStep(2)">← แก้ไขข้อมูล</button>
+    </div>
+  </div>
+
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ─── Config ───────────────────────────────────────────────────────────────────
+const LS_KEY = 'contract_importer_api_url';
+
+function getApiUrl() {
+  return (document.getElementById('api-url').value || '').replace(/\/$/, '');
+}
+
+function saveApiUrl() {
+  localStorage.setItem(LS_KEY, getApiUrl());
+  updateSheetLink();
+}
+
+// ─── Init ─────────────────────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem(LS_KEY) || '';
+  document.getElementById('api-url').value = saved;
+  if (saved) checkStatus();
+  updateSheetLink();
+});
+
+// ─── Status Check ─────────────────────────────────────────────────────────────
+async function checkStatus() {
+  const url = getApiUrl();
+  const dot = document.getElementById('status-dot');
+  const txt = document.getElementById('status-text');
+  const alertEl = document.getElementById('status-alert');
+
+  if (!url) {
+    dot.className = 'status-dot offline';
+    txt.textContent = 'ยังไม่ได้ตั้งค่า URL';
+    alertEl.innerHTML = `<div class="alert alert-warning"><span>⚠️</span>
+      <span>กรุณาใส่ URL ของ Railway backend ด้านบนก่อน เช่น <code>https://your-app.railway.app</code></span></div>`;
+    return;
+  }
+
+  txt.textContent = 'กำลังตรวจสอบ...';
+  alertEl.innerHTML = '';
+
+  try {
+    const r = await fetch(`${url}/api/status`, { signal: AbortSignal.timeout(8000) });
+    const d = await r.json();
+
+    dot.className = 'status-dot';
+    txt.textContent = 'เชื่อมต่อสำเร็จ';
+
+    const warnings = [];
+    if (!d.has_api_key) warnings.push('❌ ANTHROPIC_API_KEY — ยังไม่ได้ตั้งค่าบน Railway');
+    if (!d.has_credentials) warnings.push('❌ GOOGLE_CREDENTIALS_JSON — ยังไม่ได้ตั้งค่าบน Railway');
+
+    if (warnings.length > 0) {
+      alertEl.innerHTML = `<div class="alert alert-warning"><span>⚙️</span>
+        <div><strong>Backend เชื่อมต่อแล้ว แต่ยังขาด Environment Variables:</strong><br>
+        ${warnings.join('<br>')}
+        <br><small>ไปที่ Railway → Project → Variables เพื่อตั้งค่า</small></div></div>`;
+    } else {
+      alertEl.innerHTML = `<div class="alert alert-success"><span>✅</span>
+        <span>Backend พร้อมใช้งาน — API Key และ Credentials ครบ</span></div>`;
+    }
+
+  } catch(e) {
+    dot.className = 'status-dot offline';
+    txt.textContent = 'เชื่อมต่อไม่ได้';
+    alertEl.innerHTML = `<div class="alert alert-error"><span>❌</span>
+      <span>ไม่สามารถเชื่อมต่อ backend: <code>${url}</code><br>
+      ตรวจสอบว่า Railway deploy สำเร็จแล้ว และ URL ถูกต้อง</span></div>`;
+  }
+}
+
+// ─── Step Navigation ──────────────────────────────────────────────────────────
+let extractedData = { company_name: '', items: [] };
+
+function goToStep(n) {
+  for (let i = 1; i <= 3; i++) {
+    document.getElementById(`step${i}`).classList.remove('visible');
+    const ind = document.getElementById(`step${i}-ind`);
+    ind.classList.remove('active', 'done');
+    if (i < n) ind.classList.add('done');
+    else if (i === n) ind.classList.add('active');
+  }
+  document.getElementById(`step${n}`).classList.add('visible');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  if (n === 3) {
+    document.getElementById('summary-company').textContent = document.getElementById('company-name').value;
+    document.getElementById('summary-count').textContent = extractedData.items.length;
+    updateSheetLink();
+  }
+}
+
+function updateSheetLink() {
+  const sid = document.getElementById('spreadsheet-id')?.value || '1KWqJVYfoaRg3DwslW2zSQmPgScPbE9Z-0v-Ijwtdpms';
+  const url = `https://docs.google.com/spreadsheets/d/${sid}/edit`;
+  ['open-sheet-link','open-sheet-final'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.href = url;
+  });
+}
+
+// ─── File Handling ────────────────────────────────────────────────────────────
+let selectedFile = null;
+
+function handleDrop(e) {
+  e.preventDefault();
+  document.getElementById('dropzone').classList.remove('drag-over');
+  const f = e.dataTransfer.files[0];
+  if (f && f.type === 'application/pdf') setFile(f);
+  else showToast('กรุณาเลือกไฟล์ PDF เท่านั้น', 'error');
+}
+function handleDragOver(e) { e.preventDefault(); document.getElementById('dropzone').classList.add('drag-over'); }
+function handleDragLeave() { document.getElementById('dropzone').classList.remove('drag-over'); }
+function handleFileSelect(e) { if (e.target.files[0]) setFile(e.target.files[0]); }
+
+function setFile(file) {
+  selectedFile = file;
+  document.getElementById('file-name').textContent = file.name;
+  document.getElementById('file-badge').style.display = 'block';
+  document.getElementById('extract-btn').disabled = false;
+  document.getElementById('extract-error').innerHTML = '';
+}
+
+function clearFile() {
+  selectedFile = null;
+  document.getElementById('file-badge').style.display = 'none';
+  document.getElementById('pdf-input').value = '';
+  document.getElementById('extract-btn').disabled = true;
+}
+
+// ─── Extract ──────────────────────────────────────────────────────────────────
+async function extractData() {
+  const apiUrl = getApiUrl();
+  if (!apiUrl) { showToast('กรุณาใส่ URL ของ Railway ก่อน', 'error'); return; }
+  if (!selectedFile) return;
+
+  document.getElementById('extract-loading').style.display = 'block';
+  document.getElementById('extract-btn').disabled = true;
+  document.getElementById('extract-error').innerHTML = '';
+
+  const fd = new FormData();
+  fd.append('pdf', selectedFile);
+
+  try {
+    const r = await fetch(`${apiUrl}/api/extract`, { method: 'POST', body: fd });
+    const d = await r.json();
+    if (d.error) { showAlert('extract-error', d.error, 'error'); return; }
+    extractedData = d;
+    populatePreview(d);
+    goToStep(2);
+  } catch(e) {
+    showAlert('extract-error', 'เชื่อมต่อ backend ไม่ได้: ' + e.message, 'error');
+  } finally {
+    document.getElementById('extract-loading').style.display = 'none';
+    document.getElementById('extract-btn').disabled = false;
+  }
+}
+
+// ─── Preview & Edit ───────────────────────────────────────────────────────────
+function populatePreview(data) {
+  document.getElementById('company-name').value = data.company_name || '';
+  const warnEl = document.getElementById('extract-warning');
+  warnEl.innerHTML = data.warning
+    ? `<div class="alert alert-warning"><span>⚠️</span><span>${data.warning}</span></div>` : '';
+  extractedData.items = data.items || [];
+  renderTable();
+}
+
+function renderTable() {
+  const tbody = document.getElementById('preview-tbody');
+  tbody.innerHTML = '';
+  extractedData.items.forEach((item, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td style="color:var(--gray-400);font-size:12px;text-align:center">${i+1}</td>
+      <td><input class="editable" value="${esc(item.product_name)}"
+                 onchange="updateItem(${i},'product_name',this.value)" placeholder="ชื่อสินค้า"></td>
+      <td><input class="editable price" value="${item.net_price||''}"
+                 onchange="updateItem(${i},'net_price',this.value)" placeholder="0"></td>
+      <td><input class="editable price" value="${item.cost||''}"
+                 onchange="updateItem(${i},'cost',this.value)" placeholder="0"></td>
+      <td><input class="editable" value="${esc(item.notes||'')}"
+                 onchange="updateItem(${i},'notes',this.value)" placeholder="หมายเหตุ"></td>
+      <td><button class="delete-row" onclick="deleteRow(${i})">✕</button></td>`;
+    tbody.appendChild(tr);
+  });
+  document.getElementById('row-count').textContent = extractedData.items.length + ' รายการ';
+}
+
+function esc(s) { return String(s||'').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+function updateItem(i, k, v) {
+  if (!extractedData.items[i]) return;
+  extractedData.items[i][k] = (k==='net_price'||k==='cost') ? (parseFloat(v)||v) : v;
+}
+function deleteRow(i) { extractedData.items.splice(i,1); renderTable(); }
+function addRow() {
+  extractedData.items.push({product_name:'',net_price:'',cost:'',notes:''});
+  renderTable();
+  const rows = document.getElementById('preview-tbody').querySelectorAll('tr');
+  if (rows.length) rows[rows.length-1].querySelector('input').focus();
+}
+
+// ─── Import ───────────────────────────────────────────────────────────────────
+async function importToSheets() {
+  const apiUrl = getApiUrl();
+  if (!apiUrl) { showToast('กรุณาใส่ URL ของ Railway ก่อน', 'error'); return; }
+
+  const company = document.getElementById('company-name').value.trim();
+  const sid = document.getElementById('spreadsheet-id').value.trim();
+
+  // Sync edits from table inputs
+  const rows = document.getElementById('preview-tbody').querySelectorAll('tr');
+  extractedData.items.forEach((item, i) => {
+    const inputs = rows[i]?.querySelectorAll('input');
+    if (inputs) {
+      item.product_name = inputs[0].value;
+      item.net_price = parseFloat(inputs[1].value) || inputs[1].value;
+      item.cost = parseFloat(inputs[2].value) || inputs[2].value;
+      item.notes = inputs[3].value;
+    }
+  });
+
+  document.getElementById('import-btn').disabled = true;
+  document.getElementById('import-loading').style.display = 'block';
+  document.getElementById('import-error').innerHTML = '';
+  document.getElementById('import-result').style.display = 'none';
+
+  try {
+    const r = await fetch(`${apiUrl}/api/import-sheets`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ company_name: company, items: extractedData.items, spreadsheet_id: sid })
+    });
+    const d = await r.json();
+
+    if (d.success) {
+      document.getElementById('import-success-msg').textContent = d.message;
+      document.getElementById('import-result').style.display = 'block';
+      const sheetUrl = `https://docs.google.com/spreadsheets/d/${sid}/edit`;
+      document.getElementById('open-sheet-final').href = sheetUrl;
+      showToast('🎉 ' + d.message, 'success');
+    } else {
+      showAlert('import-error', d.error + (d.help ? '\n\n💡 ' + d.help : ''), 'error');
+    }
+  } catch(e) {
+    showAlert('import-error', 'เชื่อมต่อ backend ไม่ได้: ' + e.message, 'error');
+  } finally {
+    document.getElementById('import-btn').disabled = false;
+    document.getElementById('import-loading').style.display = 'none';
+  }
+}
+
+function startOver() {
+  clearFile();
+  extractedData = { company_name:'', items:[] };
+  document.getElementById('import-result').style.display = 'none';
+  document.getElementById('import-error').innerHTML = '';
+  goToStep(1);
+}
+
+// ─── UI Helpers ───────────────────────────────────────────────────────────────
+function showAlert(id, msg, type) {
+  document.getElementById(id).innerHTML =
+    `<div class="alert alert-${type}"><span>${type==='error'?'❌':'⚠️'}</span>
+     <span style="white-space:pre-wrap">${msg}</span></div>`;
+}
+let _toastTimer;
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `toast-${type} show`;
+  clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+}
+</script>
+</body>
+</html>
