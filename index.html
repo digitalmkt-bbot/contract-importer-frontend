@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contract Importer Ã¢ÂÂ Love Andaman</title>
+<title>Contract Importer — Love Andaman</title>
 <style>
 :root {
   --ocean: #0891b2;
@@ -230,14 +230,14 @@ tbody td { padding: 10px 14px; }
 
 <!-- HEADER -->
 <div class="header">
-  <div class="header-logo">Ã°ÂÂÂ</div>
+  <div class="header-logo">🌊</div>
   <div class="header-text">
     <h1>Contract Data Importer</h1>
-    <p>Ã Â¸ÂÃ Â¸Â¶Ã Â¸ÂÃ Â¸ÂÃ Â¹ÂÃ Â¸Â­Ã Â¸Â¡Ã Â¸Â¹Ã Â¸Â¥ Contract Ã Â¸ÂÃ Â¸Â²Ã Â¸Â PDF Ã¢ÂÂ Google Sheets Ã Â¸Â­Ã Â¸Â±Ã Â¸ÂÃ Â¹ÂÃ Â¸ÂÃ Â¸Â¡Ã Â¸Â±Ã Â¸ÂÃ Â¸Â´</p>
+    <p>ดึงข้อมูล Contract จาก PDF → Google Sheets อัตโนมัติ</p>
   </div>
-  <div class="header-status" onclick="checkStatus()" title="Ã Â¸ÂÃ Â¸Â¥Ã Â¸Â´Ã Â¸ÂÃ Â¹ÂÃ Â¸ÂÃ Â¸Â·Ã Â¹ÂÃ Â¸Â­Ã Â¸ÂÃ Â¸Â£Ã Â¸Â§Ã Â¸ÂÃ Â¸ÂªÃ Â¸Â­Ã Â¸ÂÃ Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¹ÂÃ Â¸ÂÃ Â¸Â·Ã Â¹ÂÃ Â¸Â­Ã Â¸Â¡Ã Â¸ÂÃ Â¹ÂÃ Â¸Â­">
+  <div class="header-status" onclick="checkStatus()" title="คลิกเพื่อตรวจสอบการเชื่อมต่อ">
     <div class="status-dot" id="status-dot"></div>
-    <span id="status-text">Ã Â¸ÂÃ Â¸Â£Ã Â¸Â§Ã Â¸ÂÃ Â¸ÂªÃ Â¸Â­Ã Â¸Â...</span>
+    <span id="status-text">ตรวจสอบ...</span>
   </div>
   <div class="header-badge">Love Andaman</div>
 </div>
@@ -246,10 +246,10 @@ tbody td { padding: 10px 14px; }
 
   <!-- API URL Config -->
   <div class="api-banner">
-    <label>Ã°ÂÂÂ Backend URL (Railway):</label>
-    <input type="text" id="api-url" placeholder="https://web-production-d8df.up.railway.app" value="https://web-production-d8df.up.railway.app"
+    <label>🔗 Backend URL (Railway):</label>
+    <input type="text" id="api-url" placeholder="https://your-app.railway.app"
            oninput="saveApiUrl()" onblur="checkStatus()">
-    <button class="btn btn-primary btn-sm" onclick="checkStatus()">Ã°ÂÂÂ Ã Â¸ÂÃ Â¸Â£Ã Â¸Â§Ã Â¸ÂÃ Â¸ÂªÃ Â¸Â­Ã Â¸Â</button>
+    <button class="btn btn-primary btn-sm" onclick="checkStatus()">🔄 ตรวจสอบ</button>
   </div>
 
   <div id="status-alert"></div>
@@ -258,44 +258,44 @@ tbody td { padding: 10px 14px; }
   <div class="steps">
     <div class="step active" id="step1-ind" onclick="goToStep(1)">
       <div class="step-num">1</div>
-      <div class="step-label">Ã Â¸Â­Ã Â¸Â±Ã Â¸ÂÃ Â¹ÂÃ Â¸Â«Ã Â¸Â¥Ã Â¸Â PDF</div>
+      <div class="step-label">อัปโหลด PDF</div>
     </div>
     <div class="step" id="step2-ind" onclick="goToStep(2)">
       <div class="step-num">2</div>
-      <div class="step-label">Ã Â¸ÂÃ Â¸Â£Ã Â¸Â§Ã Â¸ÂÃ Â¸ÂªÃ Â¸Â­Ã Â¸ÂÃ Â¸ÂÃ Â¹ÂÃ Â¸Â­Ã Â¸Â¡Ã Â¸Â¹Ã Â¸Â¥</div>
+      <div class="step-label">ตรวจสอบข้อมูล</div>
     </div>
     <div class="step" id="step3-ind" onclick="goToStep(3)">
       <div class="step-num">3</div>
-      <div class="step-label">Ã Â¸ÂÃ Â¸Â³Ã Â¹ÂÃ Â¸ÂÃ Â¹ÂÃ Â¸Â² Google Sheets</div>
+      <div class="step-label">นำเข้า Google Sheets</div>
     </div>
   </div>
 
   <!-- STEP 1: UPLOAD -->
   <div id="step1" class="section visible">
     <div class="card">
-      <div class="card-title">Ã°ÂÂÂ Ã Â¸Â­Ã Â¸Â±Ã Â¸ÂÃ Â¹ÂÃ Â¸Â«Ã Â¸Â¥Ã Â¸ÂÃ Â¹ÂÃ Â¸ÂÃ Â¸Â¥Ã Â¹Â Contract PDF</div>
+      <div class="card-title">📄 อัปโหลดไฟล์ Contract PDF</div>
 
       <div class="dropzone" id="dropzone"
            ondrop="handleDrop(event)" ondragover="handleDragOver(event)"
            ondragleave="handleDragLeave()" onclick="document.getElementById('pdf-input').click()">
         <input type="file" id="pdf-input" accept=".pdf" onchange="handleFileSelect(event)">
-        <div class="dropzone-icon">Ã°ÂÂÂ</div>
-        <div class="dropzone-text">Ã Â¸ÂÃ Â¸Â¥Ã Â¸Â´Ã Â¸ÂÃ Â¸Â«Ã Â¸Â£Ã Â¸Â·Ã Â¸Â­Ã Â¸Â¥Ã Â¸Â²Ã Â¸ÂÃ Â¹ÂÃ Â¸ÂÃ Â¸Â¥Ã Â¹Â PDF Ã Â¸Â¡Ã Â¸Â²Ã Â¸Â§Ã Â¸Â²Ã Â¸ÂÃ Â¸ÂÃ Â¸ÂµÃ Â¹ÂÃ Â¸ÂÃ Â¸ÂµÃ Â¹Â</div>
-        <div class="dropzone-sub">Ã Â¸Â£Ã Â¸Â­Ã Â¸ÂÃ Â¸Â£Ã Â¸Â±Ã Â¸Â PDF Ã Â¸ÂÃ Â¸Â¸Ã Â¸ÂÃ Â¸Â£Ã Â¸Â¹Ã Â¸ÂÃ Â¹ÂÃ Â¸ÂÃ Â¸Â ÃÂ· NOAH ÃÂ· Charter Marine ÃÂ· Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¸Â­Ã Â¸Â·Ã Â¹ÂÃ Â¸ÂÃ Â¹Â</div>
+        <div class="dropzone-icon">📋</div>
+        <div class="dropzone-text">คลิกหรือลากไฟล์ PDF มาวางที่นี่</div>
+        <div class="dropzone-sub">รองรับ PDF ทุกรูปแบบ · NOAH · Charter Marine · และอื่นๆ</div>
       </div>
 
       <div id="file-badge" style="display:none">
         <div class="file-badge">
-          <span>Ã°ÂÂÂ</span>
+          <span>📋</span>
           <span id="file-name"></span>
-          <button class="btn btn-sm btn-outline" onclick="clearFile()" style="padding:2px 10px">Ã¢ÂÂ</button>
+          <button class="btn btn-sm btn-outline" onclick="clearFile()" style="padding:2px 10px">✕</button>
         </div>
       </div>
 
       <div id="extract-loading" style="display:none">
         <div class="loading-bar"><div class="loading-bar-inner"></div></div>
         <p style="text-align:center;margin-top:10px;font-size:13px;color:var(--gray-600)">
-          Ã°ÂÂ¤Â AI Ã Â¸ÂÃ Â¸Â³Ã Â¸Â¥Ã Â¸Â±Ã Â¸ÂÃ Â¸Â§Ã Â¸Â´Ã Â¹ÂÃ Â¸ÂÃ Â¸Â£Ã Â¸Â²Ã Â¸Â°Ã Â¸Â«Ã Â¹ÂÃ Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¸ÂÃ Â¸Â¶Ã Â¸ÂÃ Â¸ÂÃ Â¹ÂÃ Â¸Â­Ã Â¸Â¡Ã Â¸Â¹Ã Â¸Â¥Ã Â¸ÂÃ Â¸Â²Ã Â¸Â PDF...
+          🤖 AI กำลังวิเคราะห์และดึงข้อมูลจาก PDF...
         </p>
       </div>
       <div id="extract-error"></div>
@@ -303,7 +303,7 @@ tbody td { padding: 10px 14px; }
 
     <div style="text-align:right">
       <button class="btn btn-primary" id="extract-btn" onclick="extractData()" disabled>
-        Ã°ÂÂÂ Ã Â¸ÂÃ Â¸Â¶Ã Â¸ÂÃ Â¸ÂÃ Â¹ÂÃ Â¸Â­Ã Â¸Â¡Ã Â¸Â¹Ã Â¸Â¥Ã Â¸ÂÃ Â¸Â²Ã Â¸Â PDF Ã¢ÂÂ
+        🔍 ดึงข้อมูลจาก PDF →
       </button>
     </div>
   </div>
@@ -313,13 +313,13 @@ tbody td { padding: 10px 14px; }
     <div class="card">
       <div class="preview-header">
         <div class="preview-company">
-          <span style="font-size:13px;font-weight:600;color:var(--gray-600);white-space:nowrap">Ã°ÂÂÂ¢ Ã Â¸ÂÃ Â¸Â£Ã Â¸Â´Ã Â¸Â©Ã Â¸Â±Ã Â¸Â:</span>
-          <input type="text" id="company-name" placeholder="Ã Â¸ÂÃ Â¸Â·Ã Â¹ÂÃ Â¸Â­Ã Â¸ÂÃ Â¸Â£Ã Â¸Â´Ã Â¸Â©Ã Â¸Â±Ã Â¸ÂÃ Â¸ÂÃ Â¸Â¹Ã Â¹ÂÃ Â¹ÂÃ Â¸Â«Ã Â¹ÂÃ Â¸ÂÃ Â¸Â£Ã Â¸Â´Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸ÂÃ Â¸Â±Ã Â¸Â§Ã Â¸Â£Ã Â¹Â">
+          <span style="font-size:13px;font-weight:600;color:var(--gray-600);white-space:nowrap">🏢 บริษัท:</span>
+          <input type="text" id="company-name" placeholder="ชื่อบริษัทผู้ให้บริการทัวร์">
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-          <span class="count-badge" id="row-count">0 Ã Â¸Â£Ã Â¸Â²Ã Â¸Â¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£</span>
-          <button class="btn btn-outline btn-sm" onclick="addRow()">+ Ã Â¹ÂÃ Â¸ÂÃ Â¸Â´Ã Â¹ÂÃ Â¸Â¡Ã Â¸Â£Ã Â¸Â²Ã Â¸Â¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£</button>
-          <button class="btn btn-outline btn-sm" onclick="goToStep(1)">Ã¢ÂÂ Ã Â¸Â­Ã Â¸Â±Ã Â¸ÂÃ Â¹ÂÃ Â¸Â«Ã Â¸Â¥Ã Â¸ÂÃ Â¹ÂÃ Â¸Â«Ã Â¸Â¡Ã Â¹Â</button>
+          <span class="count-badge" id="row-count">0 รายการ</span>
+          <button class="btn btn-outline btn-sm" onclick="addRow()">+ เพิ่มรายการ</button>
+          <button class="btn btn-outline btn-sm" onclick="goToStep(1)">← อัปโหลดใหม่</button>
         </div>
       </div>
       <div id="extract-warning"></div>
@@ -328,10 +328,10 @@ tbody td { padding: 10px 14px; }
           <thead>
             <tr>
               <th style="width:36px">#</th>
-              <th>Ã Â¸ÂÃ Â¸Â·Ã Â¹ÂÃ Â¸Â­Ã Â¹ÂÃ Â¸ÂÃ Â¸Â£Ã Â¹ÂÃ Â¸ÂÃ Â¸Â£Ã Â¸Â¡ / Ã Â¸ÂªÃ Â¸Â´Ã Â¸ÂÃ Â¸ÂÃ Â¹ÂÃ Â¸Â²</th>
-              <th style="width:130px;text-align:right">Ã Â¸Â£Ã Â¸Â²Ã Â¸ÂÃ Â¸Â² Net (THB)</th>
-              <th style="width:130px;text-align:right">Cost (THB)</th>
-              <th style="width:180px">Ã Â¸Â«Ã Â¸Â¡Ã Â¸Â²Ã Â¸Â¢Ã Â¹ÂÃ Â¸Â«Ã Â¸ÂÃ Â¸Â¸</th>
+              <th>ชื่อโปรแกรม / สินค้า</th>
+              <th style="width:130px;text-align:right">Net Rate (THB)</th>
+              <th style="width:130px;text-align:right">Selling Rate (THB)</th>
+              <th style="width:180px">หมายเหตุ</th>
               <th style="width:40px"></th>
             </tr>
           </thead>
@@ -339,25 +339,25 @@ tbody td { padding: 10px 14px; }
         </table>
       </div>
       <div style="margin-top:12px;font-size:12px;color:var(--gray-400)">
-        Ã°ÂÂÂ¡ Ã Â¸ÂÃ Â¸Â¥Ã Â¸Â´Ã Â¸ÂÃ Â¸ÂÃ Â¸ÂµÃ Â¹ÂÃ Â¸ÂÃ Â¹ÂÃ Â¸Â­Ã Â¸Â¡Ã Â¸Â¹Ã Â¸Â¥Ã Â¹ÂÃ Â¸ÂÃ Â¸Â·Ã Â¹ÂÃ Â¸Â­Ã Â¹ÂÃ Â¸ÂÃ Â¹ÂÃ Â¹ÂÃ Â¸Â Ã¢ÂÂ Ã Â¸ÂÃ Â¸Â£Ã Â¸Â§Ã Â¸ÂÃ Â¸ÂªÃ Â¸Â­Ã Â¸ÂÃ Â¹ÂÃ Â¸Â«Ã Â¹ÂÃ Â¸ÂÃ Â¸Â£Ã Â¸ÂÃ Â¸ÂÃ Â¹ÂÃ Â¸Â­Ã Â¸ÂÃ Â¸ÂÃ Â¸Â³Ã Â¹ÂÃ Â¸ÂÃ Â¹ÂÃ Â¸Â²
+        💡 คลิกที่ข้อมูลเพื่อแก้ไข — ตรวจสอบให้ครบก่อนนำเข้า
       </div>
     </div>
     <div style="display:flex;justify-content:space-between">
-      <button class="btn btn-outline" onclick="goToStep(1)">Ã¢ÂÂ Ã Â¸Â­Ã Â¸Â±Ã Â¸ÂÃ Â¹ÂÃ Â¸Â«Ã Â¸Â¥Ã Â¸ÂÃ Â¹ÂÃ Â¸Â«Ã Â¸Â¡Ã Â¹Â</button>
-      <button class="btn btn-success" onclick="goToStep(3)">Ã¢ÂÂ Ã Â¸Â¢Ã Â¸Â·Ã Â¸ÂÃ Â¸Â¢Ã Â¸Â±Ã Â¸Â Ã¢ÂÂ Ã Â¸ÂÃ Â¸Â³Ã Â¹ÂÃ Â¸ÂÃ Â¹ÂÃ Â¸Â² Sheets</button>
+      <button class="btn btn-outline" onclick="goToStep(1)">← อัปโหลดใหม่</button>
+      <button class="btn btn-success" onclick="goToStep(3)">✅ ยืนยัน → นำเข้า Sheets</button>
     </div>
   </div>
 
   <!-- STEP 3: IMPORT -->
   <div id="step3" class="section">
     <div class="card">
-      <div class="card-title">Ã°ÂÂÂ Ã Â¸ÂÃ Â¸Â³Ã Â¹ÂÃ Â¸ÂÃ Â¹ÂÃ Â¸Â²Ã Â¸ÂÃ Â¹ÂÃ Â¸Â­Ã Â¸Â¡Ã Â¸Â¹Ã Â¸Â¥Ã Â¸ÂªÃ Â¸Â¹Ã Â¹Â Google Sheets</div>
+      <div class="card-title">📊 นำเข้าข้อมูลสู่ Google Sheets</div>
 
       <div class="alert alert-info" style="margin-bottom:20px">
-        <span style="font-size:20px">Ã°ÂÂÂ</span>
+        <span style="font-size:20px">📋</span>
         <div>
-          Ã Â¸ÂÃ Â¸Â£Ã Â¸Â´Ã Â¸Â©Ã Â¸Â±Ã Â¸Â: <strong id="summary-company"></strong><br>
-          Ã Â¸ÂÃ Â¸Â³Ã Â¸ÂÃ Â¸Â§Ã Â¸ÂÃ Â¸ÂªÃ Â¸Â´Ã Â¸ÂÃ Â¸ÂÃ Â¹ÂÃ Â¸Â²: <strong id="summary-count"></strong> Ã Â¸Â£Ã Â¸Â²Ã Â¸Â¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£
+          บริษัท: <strong id="summary-company"></strong><br>
+          จำนวนสินค้า: <strong id="summary-count"></strong> รายการ
         </div>
       </div>
 
@@ -372,32 +372,32 @@ tbody td { padding: 10px 14px; }
 
       <div style="display:flex;gap:12px;flex-wrap:wrap">
         <button class="btn btn-success" id="import-btn" onclick="importToSheets()">
-          Ã°ÂÂÂ Ã Â¸ÂÃ Â¸Â³Ã Â¹ÂÃ Â¸ÂÃ Â¹ÂÃ Â¸Â² Google Sheets
+          🚀 นำเข้า Google Sheets
         </button>
         <a id="open-sheet-link" href="#" target="_blank" class="btn btn-outline">
-          Ã°ÂÂÂ Ã Â¹ÂÃ Â¸ÂÃ Â¸Â´Ã Â¸Â Google Sheet
+          🔗 เปิด Google Sheet
         </a>
       </div>
 
       <div id="import-loading" style="display:none">
         <div class="loading-bar"><div class="loading-bar-inner"></div></div>
-        <p style="text-align:center;margin-top:10px;font-size:13px;color:var(--gray-600)">Ã Â¸ÂÃ Â¸Â³Ã Â¸Â¥Ã Â¸Â±Ã Â¸ÂÃ Â¸ÂÃ Â¸Â³Ã Â¹ÂÃ Â¸ÂÃ Â¹ÂÃ Â¸Â²Ã Â¸ÂÃ Â¹ÂÃ Â¸Â­Ã Â¸Â¡Ã Â¸Â¹Ã Â¸Â¥...</p>
+        <p style="text-align:center;margin-top:10px;font-size:13px;color:var(--gray-600)">กำลังนำเข้าข้อมูล...</p>
       </div>
 
       <div id="import-result" style="display:none" class="import-result">
-        <div class="big-icon">Ã°ÂÂÂ</div>
-        <h3>Ã Â¸ÂÃ Â¸Â³Ã Â¹ÂÃ Â¸ÂÃ Â¹ÂÃ Â¸Â²Ã Â¸ÂªÃ Â¸Â³Ã Â¹ÂÃ Â¸Â£Ã Â¹ÂÃ Â¸Â!</h3>
+        <div class="big-icon">🎉</div>
+        <h3>นำเข้าสำเร็จ!</h3>
         <p id="import-success-msg"></p>
         <div style="margin-top:20px;display:flex;gap:12px;justify-content:center">
-          <a id="open-sheet-final" href="#" target="_blank" class="btn btn-success">Ã°ÂÂÂ Ã Â¹ÂÃ Â¸ÂÃ Â¸Â´Ã Â¸Â Google Sheet</a>
-          <button class="btn btn-outline" onclick="startOver()">Ã°ÂÂÂ Ã Â¸Â­Ã Â¸Â±Ã Â¸ÂÃ Â¹ÂÃ Â¸Â«Ã Â¸Â¥Ã Â¸Â PDF Ã Â¹ÂÃ Â¸Â«Ã Â¸Â¡Ã Â¹Â</button>
+          <a id="open-sheet-final" href="#" target="_blank" class="btn btn-success">📊 เปิด Google Sheet</a>
+          <button class="btn btn-outline" onclick="startOver()">📄 อัปโหลด PDF ใหม่</button>
         </div>
       </div>
 
       <div id="import-error"></div>
     </div>
     <div>
-      <button class="btn btn-outline" onclick="goToStep(2)">Ã¢ÂÂ Ã Â¹ÂÃ Â¸ÂÃ Â¹ÂÃ Â¹ÂÃ Â¸ÂÃ Â¸ÂÃ Â¹ÂÃ Â¸Â­Ã Â¸Â¡Ã Â¸Â¹Ã Â¸Â¥</button>
+      <button class="btn btn-outline" onclick="goToStep(2)">← แก้ไขข้อมูล</button>
     </div>
   </div>
 
@@ -406,7 +406,7 @@ tbody td { padding: 10px 14px; }
 <div id="toast"></div>
 
 <script>
-// Ã¢ÂÂÃ¢ÂÂÃ¢ÂÂ Config Ã¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂ
+// ─── Config ───────────────────────────────────────────────────────────────────
 const LS_KEY = 'contract_importer_api_url';
 
 function getApiUrl() {
@@ -418,15 +418,15 @@ function saveApiUrl() {
   updateSheetLink();
 }
 
-// Ã¢ÂÂÃ¢ÂÂÃ¢ÂÂ Init Ã¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂ
+// ─── Init ─────────────────────────────────────────────────────────────────────
 window.addEventListener('DOMContentLoaded', () => {
-  const saved = localStorage.getItem(LS_KEY) || 'https://web-production-d8df.up.railway.app';
+  const saved = localStorage.getItem(LS_KEY) || '';
   document.getElementById('api-url').value = saved;
   if (saved) checkStatus();
   updateSheetLink();
 });
 
-// Ã¢ÂÂÃ¢ÂÂÃ¢ÂÂ Status Check Ã¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂ
+// ─── Status Check ─────────────────────────────────────────────────────────────
 async function checkStatus() {
   const url = getApiUrl();
   const dot = document.getElementById('status-dot');
@@ -435,13 +435,13 @@ async function checkStatus() {
 
   if (!url) {
     dot.className = 'status-dot offline';
-    txt.textContent = 'Ã Â¸Â¢Ã Â¸Â±Ã Â¸ÂÃ Â¹ÂÃ Â¸Â¡Ã Â¹ÂÃ Â¹ÂÃ Â¸ÂÃ Â¹ÂÃ Â¸ÂÃ Â¸Â±Ã Â¹ÂÃ Â¸ÂÃ Â¸ÂÃ Â¹ÂÃ Â¸Â² URL';
-    alertEl.innerHTML = `<div class="alert alert-warning"><span>Ã¢ÂÂ Ã¯Â¸Â</span>
-      <span>Ã Â¸ÂÃ Â¸Â£Ã Â¸Â¸Ã Â¸ÂÃ Â¸Â²Ã Â¹ÂÃ Â¸ÂªÃ Â¹Â URL Ã Â¸ÂÃ Â¸Â­Ã Â¸Â Railway backend Ã Â¸ÂÃ Â¹ÂÃ Â¸Â²Ã Â¸ÂÃ Â¸ÂÃ Â¸ÂÃ Â¸ÂÃ Â¹ÂÃ Â¸Â­Ã Â¸Â Ã Â¹ÂÃ Â¸ÂÃ Â¹ÂÃ Â¸Â <code>https://web-production-d8df.up.railway.app</code></span></div>`;
+    txt.textContent = 'ยังไม่ได้ตั้งค่า URL';
+    alertEl.innerHTML = `<div class="alert alert-warning"><span>⚠️</span>
+      <span>กรุณาใส่ URL ของ Railway backend ด้านบนก่อน เช่น <code>https://your-app.railway.app</code></span></div>`;
     return;
   }
 
-  txt.textContent = 'Ã Â¸ÂÃ Â¸Â³Ã Â¸Â¥Ã Â¸Â±Ã Â¸ÂÃ Â¸ÂÃ Â¸Â£Ã Â¸Â§Ã Â¸ÂÃ Â¸ÂªÃ Â¸Â­Ã Â¸Â...';
+  txt.textContent = 'กำลังตรวจสอบ...';
   alertEl.innerHTML = '';
 
   try {
@@ -449,32 +449,32 @@ async function checkStatus() {
     const d = await r.json();
 
     dot.className = 'status-dot';
-    txt.textContent = 'Ã Â¹ÂÃ Â¸ÂÃ Â¸Â·Ã Â¹ÂÃ Â¸Â­Ã Â¸Â¡Ã Â¸ÂÃ Â¹ÂÃ Â¸Â­Ã Â¸ÂªÃ Â¸Â³Ã Â¹ÂÃ Â¸Â£Ã Â¹ÂÃ Â¸Â';
+    txt.textContent = 'เชื่อมต่อสำเร็จ';
 
     const warnings = [];
-    if (!d.has_api_key) warnings.push('Ã¢ÂÂ ANTHROPIC_API_KEY Ã¢ÂÂ Ã Â¸Â¢Ã Â¸Â±Ã Â¸ÂÃ Â¹ÂÃ Â¸Â¡Ã Â¹ÂÃ Â¹ÂÃ Â¸ÂÃ Â¹ÂÃ Â¸ÂÃ Â¸Â±Ã Â¹ÂÃ Â¸ÂÃ Â¸ÂÃ Â¹ÂÃ Â¸Â²Ã Â¸ÂÃ Â¸Â Railway');
-    if (!d.has_credentials) warnings.push('Ã¢ÂÂ GOOGLE_CREDENTIALS_JSON Ã¢ÂÂ Ã Â¸Â¢Ã Â¸Â±Ã Â¸ÂÃ Â¹ÂÃ Â¸Â¡Ã Â¹ÂÃ Â¹ÂÃ Â¸ÂÃ Â¹ÂÃ Â¸ÂÃ Â¸Â±Ã Â¹ÂÃ Â¸ÂÃ Â¸ÂÃ Â¹ÂÃ Â¸Â²Ã Â¸ÂÃ Â¸Â Railway');
+    if (!d.has_api_key) warnings.push('❌ ANTHROPIC_API_KEY — ยังไม่ได้ตั้งค่าบน Railway');
+    if (!d.has_credentials) warnings.push('❌ GOOGLE_CREDENTIALS_JSON — ยังไม่ได้ตั้งค่าบน Railway');
 
     if (warnings.length > 0) {
-      alertEl.innerHTML = `<div class="alert alert-warning"><span>Ã¢ÂÂÃ¯Â¸Â</span>
-        <div><strong>Backend Ã Â¹ÂÃ Â¸ÂÃ Â¸Â·Ã Â¹ÂÃ Â¸Â­Ã Â¸Â¡Ã Â¸ÂÃ Â¹ÂÃ Â¸Â­Ã Â¹ÂÃ Â¸Â¥Ã Â¹ÂÃ Â¸Â§ Ã Â¹ÂÃ Â¸ÂÃ Â¹ÂÃ Â¸Â¢Ã Â¸Â±Ã Â¸ÂÃ Â¸ÂÃ Â¸Â²Ã Â¸Â Environment Variables:</strong><br>
+      alertEl.innerHTML = `<div class="alert alert-warning"><span>⚙️</span>
+        <div><strong>Backend เชื่อมต่อแล้ว แต่ยังขาด Environment Variables:</strong><br>
         ${warnings.join('<br>')}
-        <br><small>Ã Â¹ÂÃ Â¸ÂÃ Â¸ÂÃ Â¸ÂµÃ Â¹Â Railway Ã¢ÂÂ Project Ã¢ÂÂ Variables Ã Â¹ÂÃ Â¸ÂÃ Â¸Â·Ã Â¹ÂÃ Â¸Â­Ã Â¸ÂÃ Â¸Â±Ã Â¹ÂÃ Â¸ÂÃ Â¸ÂÃ Â¹ÂÃ Â¸Â²</small></div></div>`;
+        <br><small>ไปที่ Railway → Project → Variables เพื่อตั้งค่า</small></div></div>`;
     } else {
-      alertEl.innerHTML = `<div class="alert alert-success"><span>Ã¢ÂÂ</span>
-        <span>Backend Ã Â¸ÂÃ Â¸Â£Ã Â¹ÂÃ Â¸Â­Ã Â¸Â¡Ã Â¹ÂÃ Â¸ÂÃ Â¹ÂÃ Â¸ÂÃ Â¸Â²Ã Â¸Â Ã¢ÂÂ API Key Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â° Credentials Ã Â¸ÂÃ Â¸Â£Ã Â¸Â</span></div>`;
+      alertEl.innerHTML = `<div class="alert alert-success"><span>✅</span>
+        <span>Backend พร้อมใช้งาน — API Key และ Credentials ครบ</span></div>`;
     }
 
   } catch(e) {
     dot.className = 'status-dot offline';
-    txt.textContent = 'Ã Â¹ÂÃ Â¸ÂÃ Â¸Â·Ã Â¹ÂÃ Â¸Â­Ã Â¸Â¡Ã Â¸ÂÃ Â¹ÂÃ Â¸Â­Ã Â¹ÂÃ Â¸Â¡Ã Â¹ÂÃ Â¹ÂÃ Â¸ÂÃ Â¹Â';
-    alertEl.innerHTML = `<div class="alert alert-error"><span>Ã¢ÂÂ</span>
-      <span>Ã Â¹ÂÃ Â¸Â¡Ã Â¹ÂÃ Â¸ÂªÃ Â¸Â²Ã Â¸Â¡Ã Â¸Â²Ã Â¸Â£Ã Â¸ÂÃ Â¹ÂÃ Â¸ÂÃ Â¸Â·Ã Â¹ÂÃ Â¸Â­Ã Â¸Â¡Ã Â¸ÂÃ Â¹ÂÃ Â¸Â­ backend: <code>${url}</code><br>
-      Ã Â¸ÂÃ Â¸Â£Ã Â¸Â§Ã Â¸ÂÃ Â¸ÂªÃ Â¸Â­Ã Â¸ÂÃ Â¸Â§Ã Â¹ÂÃ Â¸Â² Railway deploy Ã Â¸ÂªÃ Â¸Â³Ã Â¹ÂÃ Â¸Â£Ã Â¹ÂÃ Â¸ÂÃ Â¹ÂÃ Â¸Â¥Ã Â¹ÂÃ Â¸Â§ Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â° URL Ã Â¸ÂÃ Â¸Â¹Ã Â¸ÂÃ Â¸ÂÃ Â¹ÂÃ Â¸Â­Ã Â¸Â</span></div>`;
+    txt.textContent = 'เชื่อมต่อไม่ได้';
+    alertEl.innerHTML = `<div class="alert alert-error"><span>❌</span>
+      <span>ไม่สามารถเชื่อมต่อ backend: <code>${url}</code><br>
+      ตรวจสอบว่า Railway deploy สำเร็จแล้ว และ URL ถูกต้อง</span></div>`;
   }
 }
 
-// Ã¢ÂÂÃ¢ÂÂÃ¢ÂÂ Step Navigation Ã¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂ
+// ─── Step Navigation ──────────────────────────────────────────────────────────
 let extractedData = { company_name: '', items: [] };
 
 function goToStep(n) {
@@ -504,7 +504,7 @@ function updateSheetLink() {
   });
 }
 
-// Ã¢ÂÂÃ¢ÂÂÃ¢ÂÂ File Handling Ã¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂ
+// ─── File Handling ────────────────────────────────────────────────────────────
 let selectedFile = null;
 
 function handleDrop(e) {
@@ -512,7 +512,7 @@ function handleDrop(e) {
   document.getElementById('dropzone').classList.remove('drag-over');
   const f = e.dataTransfer.files[0];
   if (f && f.type === 'application/pdf') setFile(f);
-  else showToast('Ã Â¸ÂÃ Â¸Â£Ã Â¸Â¸Ã Â¸ÂÃ Â¸Â²Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â·Ã Â¸Â­Ã Â¸ÂÃ Â¹ÂÃ Â¸ÂÃ Â¸Â¥Ã Â¹Â PDF Ã Â¹ÂÃ Â¸ÂÃ Â¹ÂÃ Â¸Â²Ã Â¸ÂÃ Â¸Â±Ã Â¹ÂÃ Â¸Â', 'error');
+  else showToast('กรุณาเลือกไฟล์ PDF เท่านั้น', 'error');
 }
 function handleDragOver(e) { e.preventDefault(); document.getElementById('dropzone').classList.add('drag-over'); }
 function handleDragLeave() { document.getElementById('dropzone').classList.remove('drag-over'); }
@@ -533,10 +533,10 @@ function clearFile() {
   document.getElementById('extract-btn').disabled = true;
 }
 
-// Ã¢ÂÂÃ¢ÂÂÃ¢ÂÂ Extract Ã¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂ
+// ─── Extract ──────────────────────────────────────────────────────────────────
 async function extractData() {
   const apiUrl = getApiUrl();
-  if (!apiUrl) { showToast('Ã Â¸ÂÃ Â¸Â£Ã Â¸Â¸Ã Â¸ÂÃ Â¸Â²Ã Â¹ÂÃ Â¸ÂªÃ Â¹Â URL Ã Â¸ÂÃ Â¸Â­Ã Â¸Â Railway Ã Â¸ÂÃ Â¹ÂÃ Â¸Â­Ã Â¸Â', 'error'); return; }
+  if (!apiUrl) { showToast('กรุณาใส่ URL ของ Railway ก่อน', 'error'); return; }
   if (!selectedFile) return;
 
   document.getElementById('extract-loading').style.display = 'block';
@@ -554,19 +554,19 @@ async function extractData() {
     populatePreview(d);
     goToStep(2);
   } catch(e) {
-    showAlert('extract-error', 'Ã Â¹ÂÃ Â¸ÂÃ Â¸Â·Ã Â¹ÂÃ Â¸Â­Ã Â¸Â¡Ã Â¸ÂÃ Â¹ÂÃ Â¸Â­ backend Ã Â¹ÂÃ Â¸Â¡Ã Â¹ÂÃ Â¹ÂÃ Â¸ÂÃ Â¹Â: ' + e.message, 'error');
+    showAlert('extract-error', 'เชื่อมต่อ backend ไม่ได้: ' + e.message, 'error');
   } finally {
     document.getElementById('extract-loading').style.display = 'none';
     document.getElementById('extract-btn').disabled = false;
   }
 }
 
-// Ã¢ÂÂÃ¢ÂÂÃ¢ÂÂ Preview & Edit Ã¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂ
+// ─── Preview & Edit ───────────────────────────────────────────────────────────
 function populatePreview(data) {
   document.getElementById('company-name').value = data.company_name || '';
   const warnEl = document.getElementById('extract-warning');
   warnEl.innerHTML = data.warning
-    ? `<div class="alert alert-warning"><span>Ã¢ÂÂ Ã¯Â¸Â</span><span>${data.warning}</span></div>` : '';
+    ? `<div class="alert alert-warning"><span>⚠️</span><span>${data.warning}</span></div>` : '';
   extractedData.items = data.items || [];
   renderTable();
 }
@@ -579,36 +579,36 @@ function renderTable() {
     tr.innerHTML = `
       <td style="color:var(--gray-400);font-size:12px;text-align:center">${i+1}</td>
       <td><input class="editable" value="${esc(item.product_name)}"
-                 onchange="updateItem(${i},'product_name',this.value)" placeholder="Ã Â¸ÂÃ Â¸Â·Ã Â¹ÂÃ Â¸Â­Ã Â¸ÂªÃ Â¸Â´Ã Â¸ÂÃ Â¸ÂÃ Â¹ÂÃ Â¸Â²"></td>
-      <td><input class="editable price" value="${item.net_price||''}"
-                 onchange="updateItem(${i},'net_price',this.value)" placeholder="0"></td>
-      <td><input class="editable price" value="${item.cost||''}"
-                 onchange="updateItem(${i},'cost',this.value)" placeholder="0"></td>
+                 onchange="updateItem(${i},'product_name',this.value)" placeholder="ชื่อสินค้า"></td>
+      <td><input class="editable price" value="${item.net_rate||''}"
+                 onchange="updateItem(${i},'net_rate',this.value)" placeholder="0"></td>
+      <td><input class="editable price" value="${item.selling_rate||''}"
+                 onchange="updateItem(${i},'selling_rate',this.value)" placeholder="0"></td>
       <td><input class="editable" value="${esc(item.notes||'')}"
-                 onchange="updateItem(${i},'notes',this.value)" placeholder="Ã Â¸Â«Ã Â¸Â¡Ã Â¸Â²Ã Â¸Â¢Ã Â¹ÂÃ Â¸Â«Ã Â¸ÂÃ Â¸Â¸"></td>
-      <td><button class="delete-row" onclick="deleteRow(${i})">Ã¢ÂÂ</button></td>`;
+                 onchange="updateItem(${i},'notes',this.value)" placeholder="หมายเหตุ"></td>
+      <td><button class="delete-row" onclick="deleteRow(${i})">✕</button></td>`;
     tbody.appendChild(tr);
   });
-  document.getElementById('row-count').textContent = extractedData.items.length + ' Ã Â¸Â£Ã Â¸Â²Ã Â¸Â¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£';
+  document.getElementById('row-count').textContent = extractedData.items.length + ' รายการ';
 }
 
 function esc(s) { return String(s||'').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
 function updateItem(i, k, v) {
   if (!extractedData.items[i]) return;
-  extractedData.items[i][k] = (k==='net_price'||k==='cost') ? (parseFloat(v)||v) : v;
+  extractedData.items[i][k] = (k==='net_rate'||k==='selling_rate') ? (parseFloat(v)||v) : v;
 }
 function deleteRow(i) { extractedData.items.splice(i,1); renderTable(); }
 function addRow() {
-  extractedData.items.push({product_name:'',net_price:'',cost:'',notes:''});
+  extractedData.items.push({product_name:'',net_rate:'',selling_rate:'',notes:''});
   renderTable();
   const rows = document.getElementById('preview-tbody').querySelectorAll('tr');
   if (rows.length) rows[rows.length-1].querySelector('input').focus();
 }
 
-// Ã¢ÂÂÃ¢ÂÂÃ¢ÂÂ Import Ã¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂ
+// ─── Import ───────────────────────────────────────────────────────────────────
 async function importToSheets() {
   const apiUrl = getApiUrl();
-  if (!apiUrl) { showToast('Ã Â¸ÂÃ Â¸Â£Ã Â¸Â¸Ã Â¸ÂÃ Â¸Â²Ã Â¹ÂÃ Â¸ÂªÃ Â¹Â URL Ã Â¸ÂÃ Â¸Â­Ã Â¸Â Railway Ã Â¸ÂÃ Â¹ÂÃ Â¸Â­Ã Â¸Â', 'error'); return; }
+  if (!apiUrl) { showToast('กรุณาใส่ URL ของ Railway ก่อน', 'error'); return; }
 
   const company = document.getElementById('company-name').value.trim();
   const sid = document.getElementById('spreadsheet-id').value.trim();
@@ -619,8 +619,8 @@ async function importToSheets() {
     const inputs = rows[i]?.querySelectorAll('input');
     if (inputs) {
       item.product_name = inputs[0].value;
-      item.net_price = parseFloat(inputs[1].value) || inputs[1].value;
-      item.cost = parseFloat(inputs[2].value) || inputs[2].value;
+      item.net_rate = parseFloat(inputs[1].value) || inputs[1].value;
+      item.selling_rate = parseFloat(inputs[2].value) || inputs[2].value;
       item.notes = inputs[3].value;
     }
   });
@@ -643,12 +643,12 @@ async function importToSheets() {
       document.getElementById('import-result').style.display = 'block';
       const sheetUrl = `https://docs.google.com/spreadsheets/d/${sid}/edit`;
       document.getElementById('open-sheet-final').href = sheetUrl;
-      showToast('Ã°ÂÂÂ ' + d.message, 'success');
+      showToast('🎉 ' + d.message, 'success');
     } else {
-      showAlert('import-error', d.error + (d.help ? '\n\nÃ°ÂÂÂ¡ ' + d.help : ''), 'error');
+      showAlert('import-error', d.error + (d.help ? '\n\n💡 ' + d.help : ''), 'error');
     }
   } catch(e) {
-    showAlert('import-error', 'Ã Â¹ÂÃ Â¸ÂÃ Â¸Â·Ã Â¹ÂÃ Â¸Â­Ã Â¸Â¡Ã Â¸ÂÃ Â¹ÂÃ Â¸Â­ backend Ã Â¹ÂÃ Â¸Â¡Ã Â¹ÂÃ Â¹ÂÃ Â¸ÂÃ Â¹Â: ' + e.message, 'error');
+    showAlert('import-error', 'เชื่อมต่อ backend ไม่ได้: ' + e.message, 'error');
   } finally {
     document.getElementById('import-btn').disabled = false;
     document.getElementById('import-loading').style.display = 'none';
@@ -663,10 +663,10 @@ function startOver() {
   goToStep(1);
 }
 
-// Ã¢ÂÂÃ¢ÂÂÃ¢ÂÂ UI Helpers Ã¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂÃ¢ÂÂ
+// ─── UI Helpers ───────────────────────────────────────────────────────────────
 function showAlert(id, msg, type) {
   document.getElementById(id).innerHTML =
-    `<div class="alert alert-${type}"><span>${type==='error'?'Ã¢ÂÂ':'Ã¢ÂÂ Ã¯Â¸Â'}</span>
+    `<div class="alert alert-${type}"><span>${type==='error'?'❌':'⚠️'}</span>
      <span style="white-space:pre-wrap">${msg}</span></div>`;
 }
 let _toastTimer;
