@@ -278,10 +278,10 @@ tbody td { padding: 10px 14px; }
       <div class="dropzone" id="dropzone"
            ondrop="handleDrop(event)" ondragover="handleDragOver(event)"
            ondragleave="handleDragLeave()" onclick="document.getElementById('pdf-input').click()">
-        <input type="file" id="pdf-input" accept=".pdf" onchange="handleFileSelect(event)">
+        <input type="file" id="pdf-input" accept=".pdf,.png,.jpg,.jpeg,.webp,image/*" onchange="handleFileSelect(event)">
         <div class="dropzone-icon">📋</div>
         <div class="dropzone-text">คลิกหรือลากไฟล์ PDF มาวางที่นี่</div>
-        <div class="dropzone-sub">รองรับ PDF ทุกรูปแบบ · NOAH · Charter Marine · และอื่นๆ</div>
+        <div class="dropzone-sub">รองรับ PDF / PNG / JPG / WEBP — NOAH · Charter Marine · และอื่นๆ</div>
       </div>
 
       <div id="file-badge" style="display:none">
@@ -329,9 +329,10 @@ tbody td { padding: 10px 14px; }
             <tr>
               <th style="width:36px">#</th>
               <th>ชื่อโปรแกรม / สินค้า</th>
+              <th style="width:150px">เวลา (DEP / PICKUP)</th>
               <th style="width:130px;text-align:right">Net Rate (THB)</th>
               <th style="width:130px;text-align:right">Selling Rate (THB)</th>
-              <th style="width:180px">หมายเหตุ</th>
+              <th style="width:220px">หมายเหตุ</th>
               <th style="width:40px"></th>
             </tr>
           </thead>
@@ -366,7 +367,7 @@ tbody td { padding: 10px 14px; }
           Spreadsheet ID
         </label>
         <input type="text" id="spreadsheet-id"
-               value="1KWqJVYfoaRg3DwslW2zSQmPgScPbE9Z-0v-Ijwtdpms"
+               value="1X_gcLo3RROT11Hv9qvhiegoztk9STv4lP2aTq0Ih0Ho"
                style="width:100%;padding:10px 14px;border:2px solid var(--gray-200);border-radius:8px;font-size:13px;font-family:monospace;outline:none">
       </div>
 
@@ -452,7 +453,7 @@ async function checkStatus() {
     txt.textContent = 'เชื่อมต่อสำเร็จ';
 
     const warnings = [];
-    if (!d.has_api_key) warnings.push('❌ ANTHROPIC_API_KEY — ยังไม่ได้ตั้งค่าบน Railway');
+    if (!d.has_api_key) warnings.push('❌ OPENAI_API_KEY — ยังไม่ได้ตั้งค่าบน Railway');
     if (!d.has_credentials) warnings.push('❌ GOOGLE_CREDENTIALS_JSON — ยังไม่ได้ตั้งค่าบน Railway');
 
     if (warnings.length > 0) {
@@ -496,7 +497,7 @@ function goToStep(n) {
 }
 
 function updateSheetLink() {
-  const sid = document.getElementById('spreadsheet-id')?.value || '1KWqJVYfoaRg3DwslW2zSQmPgScPbE9Z-0v-Ijwtdpms';
+  const sid = document.getElementById('spreadsheet-id')?.value || '1X_gcLo3RROT11Hv9qvhiegoztk9STv4lP2aTq0Ih0Ho';
   const url = `https://docs.google.com/spreadsheets/d/${sid}/edit`;
   ['open-sheet-link','open-sheet-final'].forEach(id => {
     const el = document.getElementById(id);
@@ -511,8 +512,17 @@ function handleDrop(e) {
   e.preventDefault();
   document.getElementById('dropzone').classList.remove('drag-over');
   const f = e.dataTransfer.files[0];
-  if (f && f.type === 'application/pdf') setFile(f);
-  else showToast('กรุณาเลือกไฟล์ PDF เท่านั้น', 'error');
+  if (!f) return;
+  if (isAcceptedFile(f)) setFile(f);
+  else showToast('กรุณาเลือกไฟล์ PDF หรือรูปภาพ (PNG/JPG/WEBP)', 'error');
+}
+
+function isAcceptedFile(f) {
+  if (!f) return false;
+  if (f.type === 'application/pdf') return true;
+  if (f.type && f.type.startsWith('image/')) return true;
+  const name = (f.name || '').toLowerCase();
+  return /\.(pdf|png|jpe?g|webp)$/.test(name);
 }
 function handleDragOver(e) { e.preventDefault(); document.getElementById('dropzone').classList.add('drag-over'); }
 function handleDragLeave() { document.getElementById('dropzone').classList.remove('drag-over'); }
@@ -544,7 +554,7 @@ async function extractData() {
   document.getElementById('extract-error').innerHTML = '';
 
   const fd = new FormData();
-  fd.append('pdf', selectedFile);
+  fd.append('file', selectedFile);
 
   try {
     const r = await fetch(`${apiUrl}/api/extract`, { method: 'POST', body: fd });
@@ -580,12 +590,15 @@ function renderTable() {
       <td style="color:var(--gray-400);font-size:12px;text-align:center">${i+1}</td>
       <td><input class="editable" value="${esc(item.product_name)}"
                  onchange="updateItem(${i},'product_name',this.value)" placeholder="ชื่อสินค้า"></td>
+      <td><input class="editable" value="${esc(item.departure_time||'')}"
+                 onchange="updateItem(${i},'departure_time',this.value)" placeholder="DEP. 08:00 - ARR. 17:00"></td>
       <td><input class="editable price" value="${item.net_rate||''}"
                  onchange="updateItem(${i},'net_rate',this.value)" placeholder="0"></td>
       <td><input class="editable price" value="${item.selling_rate||''}"
                  onchange="updateItem(${i},'selling_rate',this.value)" placeholder="0"></td>
-      <td><input class="editable" value="${esc(item.notes||'')}"
-                 onchange="updateItem(${i},'notes',this.value)" placeholder="หมายเหตุ"></td>
+      <td><textarea class="editable" rows="2"
+                 onchange="updateItem(${i},'notes',this.value)"
+                 placeholder="หมายเหตุ">${esc(item.notes||'')}</textarea></td>
       <td><button class="delete-row" onclick="deleteRow(${i})">✕</button></td>`;
     tbody.appendChild(tr);
   });
@@ -599,7 +612,7 @@ function updateItem(i, k, v) {
 }
 function deleteRow(i) { extractedData.items.splice(i,1); renderTable(); }
 function addRow() {
-  extractedData.items.push({product_name:'',net_rate:'',selling_rate:'',notes:''});
+  extractedData.items.push({product_name:'',departure_time:'',net_rate:'',selling_rate:'',notes:''});
   renderTable();
   const rows = document.getElementById('preview-tbody').querySelectorAll('tr');
   if (rows.length) rows[rows.length-1].querySelector('input').focus();
@@ -616,12 +629,20 @@ async function importToSheets() {
   // Sync edits from table inputs
   const rows = document.getElementById('preview-tbody').querySelectorAll('tr');
   extractedData.items.forEach((item, i) => {
-    const inputs = rows[i]?.querySelectorAll('input');
-    if (inputs) {
-      item.product_name = inputs[0].value;
-      item.net_rate = parseFloat(inputs[1].value) || inputs[1].value;
-      item.selling_rate = parseFloat(inputs[2].value) || inputs[2].value;
-      item.notes = inputs[3].value;
+    const row = rows[i];
+    if (!row) return;
+    const inputs = row.querySelectorAll('input');
+    const textareas = row.querySelectorAll('textarea');
+    if (inputs && inputs.length >= 4) {
+      item.product_name   = inputs[0].value;
+      item.departure_time = inputs[1].value;
+      const net = parseFloat(inputs[2].value);
+      const sel = parseFloat(inputs[3].value);
+      item.net_rate     = Number.isFinite(net) ? net : inputs[2].value;
+      item.selling_rate = Number.isFinite(sel) ? sel : inputs[3].value;
+    }
+    if (textareas && textareas.length >= 1) {
+      item.notes = textareas[0].value;
     }
   });
 
@@ -630,13 +651,33 @@ async function importToSheets() {
   document.getElementById('import-error').innerHTML = '';
   document.getElementById('import-result').style.display = 'none';
 
-  try {
+  const body = { company_name: company, items: extractedData.items, spreadsheet_id: sid };
+
+  async function send(extra) {
     const r = await fetch(`${apiUrl}/api/import-sheets`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ company_name: company, items: extractedData.items, spreadsheet_id: sid })
+      body: JSON.stringify(Object.assign({}, body, extra || {}))
     });
-    const d = await r.json();
+    return r.json();
+  }
+
+  try {
+    let d = await send();
+
+    // Conflict: server found rows whose (company | product+time) matches existing rows
+    if (!d.success && d.conflict) {
+      const preview = (d.duplicates || []).slice(0, 15).join('\n• ');
+      const more = d.duplicates && d.duplicates.length > 15 ? `\n…และอีก ${d.duplicates.length - 15} รายการ` : '';
+      const msg = `พบรายการซ้ำ ${d.duplicates.length} รายการในชีต:\n\n• ${preview}${more}\n\n`
+        + `จะเพิ่มใหม่ ${d.new_count} รายการ\n\n`
+        + `กด OK = ลบของเดิมแล้วลงทับ\nกด Cancel = ยกเลิกการนำเข้า`;
+      if (!confirm(msg)) {
+        showAlert('import-error', 'ยกเลิกการนำเข้าเนื่องจากพบรายการซ้ำ', 'warning');
+        return;
+      }
+      d = await send({ overwrite: true });
+    }
 
     if (d.success) {
       document.getElementById('import-success-msg').textContent = d.message;
@@ -645,7 +686,7 @@ async function importToSheets() {
       document.getElementById('open-sheet-final').href = sheetUrl;
       showToast('🎉 ' + d.message, 'success');
     } else {
-      showAlert('import-error', d.error + (d.help ? '\n\n💡 ' + d.help : ''), 'error');
+      showAlert('import-error', (d.error || 'นำเข้าไม่สำเร็จ') + (d.help ? '\n\n💡 ' + d.help : ''), 'error');
     }
   } catch(e) {
     showAlert('import-error', 'เชื่อมต่อ backend ไม่ได้: ' + e.message, 'error');
@@ -665,8 +706,9 @@ function startOver() {
 
 // ─── UI Helpers ───────────────────────────────────────────────────────────────
 function showAlert(id, msg, type) {
+  const icon = type === 'error' ? '❌' : type === 'warning' ? '⚠️' : type === 'success' ? '✅' : 'ℹ️';
   document.getElementById(id).innerHTML =
-    `<div class="alert alert-${type}"><span>${type==='error'?'❌':'⚠️'}</span>
+    `<div class="alert alert-${type}"><span>${icon}</span>
      <span style="white-space:pre-wrap">${msg}</span></div>`;
 }
 let _toastTimer;
