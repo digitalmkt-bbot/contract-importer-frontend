@@ -1,0 +1,21 @@
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local preview servers / build artifacts
+.cache/
+.vercel/
+dist/
+build/
+
+# Local env
+.env
+.env.local
+
+# Node / Playwright
+node_modules/
+playwright-report/
+test-results/
+.playwright/
