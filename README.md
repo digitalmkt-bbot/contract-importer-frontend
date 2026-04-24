@@ -54,3 +54,25 @@ responses.
   when editing.
 - Default `spreadsheet_id` (`1X_gcLo3RROT11Hv9qvhiegoztk9STv4lP2aTq0Ih0Ho`) must
   match the backend's `SPREADSHEET_ID` env var.
+
+---
+
+## E2E Smoke Tests (Playwright)
+
+Before the first run, install Playwright browsers:
+
+```bash
+npm install
+npm run test:e2e:install
+```
+
+Run the smoke suite:
+
+```bash
+npm run test:e2e            # headless
+npm run test:e2e:headed     # headed (watch it click around)
+```
+
+All backend calls (`/api/status`, `/api/extract/stream`) are mocked via
+`page.route()` in `e2e/smoke.spec.ts` — the suite runs standalone without a
+live backend. CI runs this automatically on push via `.github/workflows/e2e.yml`.
